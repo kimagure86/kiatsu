@@ -15,6 +15,12 @@
 </head>
 <body>
 <!-- 気圧アプリ本体（Google Apps Script）。中身の更新は gas-app リポジトリで行う -->
-<iframe src="https://script.google.com/macros/s/AKfycbwPgaIAhb1_X10hIrZbyk3NQKpnnfl5KHVE660SiQ6avLKd5lC3EjO1sLv6FPlmjoM/exec" title="金沢の気圧"></iframe>
+<iframe id="app" title="金沢の気圧"></iframe>
+<script>
+  // 自分のアドレスの # 以降を、そのまま気圧アプリへ渡す（# 以降はどこのサーバーにも送られない）。
+  // このページでは中身を読んだり、記録したり、ほかへ送ったりしない。
+  document.getElementById('app').src =
+    'https://script.google.com/macros/s/AKfycbwPgaIAhb1_X10hIrZbyk3NQKpnnfl5KHVE660SiQ6avLKd5lC3EjO1sLv6FPlmjoM/exec' + location.hash;
+</script>
 </body>
 </html>
