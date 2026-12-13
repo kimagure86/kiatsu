@@ -37,11 +37,11 @@
   <button id="reload" hidden>再読み込み</button>
 </div>
 <script>
-  // 名刺の記号（?c=）と # 以降を、そのまま名刺アプリへ渡す（# 以降はどこのサーバーにも送られない）。
+  // 名刺の記号（?c=）は ?t= として（c は Apps Script が予約している名前なので）、# 以降はそのまま名刺アプリへ渡す（# 以降はどこのサーバーにも送られない）。
   // このページでは中身を読んだり、記録したり、ほかへ送ったりしない。
   const c = new URLSearchParams(location.search).get('c');
   document.getElementById('app').src = 'https://script.google.com/macros/s/AKfycbxSnn95WqVRDcqoE34Ht2_CvkYBsnEI9Z4q3lb53sax17NTJQJPh1IIDIpBhFLM2CMNjQ/exec'
-    + (c && /^[A-Za-z0-9_-]{16,64}$/.test(c) ? '?c=' + c : '') + location.hash;
+    + (c && /^[A-Za-z0-9_-]{16,64}$/.test(c) ? '?t=' + c : '') + location.hash;
 
   // 読み込み中の表示は、名刺アプリから「準備できた」（'meishi-ready'）の知らせが来たら消す。
   // 知らせは Google のアプリ表示用のアドレス（*.googleusercontent.com）から来たものだけ受け付ける。
